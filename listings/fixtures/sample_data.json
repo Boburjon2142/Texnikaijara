@@ -1,0 +1,52 @@
+[
+  {
+    "model": "listings.listing",
+    "pk": 1,
+    "fields": {
+      "title": "Dizel generator 25 kVA",
+      "description": "Qurilish va tadbirlar uchun ishonchli generator. Yetkazib berish va sozlab berish xizmati mavjud.",
+      "hourly_rate": "150000.00",
+      "location": "Toshkent, Yunusobod",
+      "category": "construction",
+      "owner_name": "Ali",
+      "owner_phone": "+998901234567",
+      "owner_email": "ali@example.com",
+      "created_at": "2024-01-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 2,
+    "fields": {
+      "title": "Professional kamera (Sony A7 IV)",
+      "description": "Full-frame kamera, 24-70 f/2.8 obyektiv bilan. Operator bilan birga buyurtma qilish mumkin.",
+      "hourly_rate": "90000.00",
+      "location": "Toshkent, Chilonzor",
+      "category": "photo_video",
+      "owner_name": "Madinabonu",
+      "owner_phone": "+998971112233",
+      "owner_email": "madina@example.com",
+      "created_at": "2024-01-04T12:00:00Z"
+    }
+  },
+  {
+    "model": "listings.unavailabledate",
+    "pk": 1,
+    "fields": { "listing": 1, "date": "2024-12-12" }
+  },
+  {
+    "model": "listings.unavailabledate",
+    "pk": 2,
+    "fields": { "listing": 1, "date": "2024-12-18" }
+  },
+  {
+    "model": "listings.unavailabledate",
+    "pk": 3,
+    "fields": { "listing": 2, "date": "2024-12-20" }
+  },
+  {
+    "model": "listings.unavailabledate",
+    "pk": 4,
+    "fields": { "listing": 2, "date": "2024-12-22" }
+  }
+]

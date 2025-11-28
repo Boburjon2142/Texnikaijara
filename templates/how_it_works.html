@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Qanday ishlaydi{% endblock %}
+
+{% block hero %}
+<div class="hero-grid">
+    <div class="hero-left">
+        <div class="pill mb-2">📘 Qanday ishlaydi</div>
+        <h1>Jihoz ijarasi jarayoni</h1>
+        <p>Superuser jihozlarni e'lon qiladi, mijozlar esa tafsilotlar va kalendar orqali bandlikni ko'rib, egasi bilan bog'lanadi.</p>
+    </div>
+    <div class="hero-right section-card">
+        <h5 class="fw-bold mb-3">Bosqichlar</h5>
+        <div class="feature-grid">
+            {% for step in steps %}
+            <div class="feature-card">
+                <div class="icon">{{ step.icon }}</div>
+                <div class="fw-bold">{{ step.title }}</div>
+                <div class="text-muted small">{{ step.desc }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="section-card mb-4">
+    <h4 class="fw-bold mb-3">Jarayon qisqacha</h4>
+    <ol class="text-muted">
+        <li>E'lon joylash: jihoz nomi, narxi, joylashuvi, rasmlar va band kunlar.</li>
+        <li>Mijoz ko‘rishi: e'lon, rasm, kalendar va aloqa badge'lari.</li>
+        <li>Bog‘lanish: telefon yoki email orqali muzokara, keyin ijaraga olish.</li>
+    </ol>
+    <p class="mb-0 text-muted">Bandlik faqat admin orqali belgilanganligi sababli, kalendardagi qizil kunlar o‘zgarmas, yashillar bo‘sh kunlarni bildiradi.</p>
+</div>
+
+<div class="row g-3">
+    {% for step in steps %}
+    <div class="col-md-4">
+        <div class="list-card h-100 p-3">
+            <div class="icon mb-2" style="font-size:28px;">{{ step.icon }}</div>
+            <h6 class="fw-bold">{{ step.title }}</h6>
+            <p class="text-muted small mb-0">{{ step.desc }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

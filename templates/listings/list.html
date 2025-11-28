@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Asosiy sahifa{% endblock %}
+
+{% block hero %}
+<div class="hero-grid">
+    <div class="hero-left">
+        <div class="pill mb-2">⚡ Tez va ishonchli</div>
+        <h1>Texnika ijarasi — toping, band qiling, ishlating</h1>
+        <p>O'zingizdagi texnikani e'lon qiling, soatlik narx belgilang va mijozlar bilan tez bog'laning. Kalendar orqali band kunlarni boshqaring.</p>
+        <form method="get" class="search-bar mb-3">
+            <input type="search" name="q" placeholder="Jihoz, joylashuv yoki tavsif bo'yicha qidirish..." value="{{ query }}">
+            <button class="btn-primary-solid" type="submit">Qidirish</button>
+        </form>
+        <div class="stats-bar">
+            <div class="stat-chip">🚜 Qurilish texnikasi</div>
+            <div class="stat-chip">🎥 Foto/video</div>
+            <div class="stat-chip">🔌 Maishiy texnika</div>
+        </div>
+    </div>
+    <div class="hero-right section-card">
+        <h5 class="fw-bold mb-3">Nega biz?</h5>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon">🚀</div>
+                <div class="fw-bold">Tez start</div>
+                <div class="text-muted small">Bir necha daqiqada e'lon qo'shish</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🛡️</div>
+                <div class="fw-bold">Ishonch</div>
+                <div class="text-muted small">Admin tomonidan bandlik nazorati</div>
+            </div>
+            <div class="feature-card">
+                <div class="icon">💰</div>
+                <div class="fw-bold">Daromad</div>
+                <div class="text-muted small">Bo'sh turgan jihozlardan foyda</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold mb-0">Mavjud jihozlar</h3>
+    {% if request.user.is_superuser %}
+        <a class="btn btn-success btn-sm" href="{% url 'create_listing' %}">E'lon qo'shish</a>
+    {% endif %}
+</div>
+
+{% if listings %}
+    <div class="row g-3">
+        {% for item in listings %}
+            <div class="col-md-6 col-lg-4">
+                <div class="list-card h-100">
+                    {% if item.image1 %}
+                        <div class="img-frame-thumb">
+                            <img src="{{ item.image1.url }}" alt="{{ item.title }}" class="listing-photo-thumb">
+                        </div>
+                    {% endif %}
+                    <div class="body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h5 class="mb-1">{{ item.title }}</h5>
+                                <div class="text-muted small">{{ item.get_category_display }}</div>
+                            </div>
+                            <span class="price-tag">{{ item.hourly_rate }} so'm/soat</span>
+                        </div>
+                        <div class="text-muted small mb-1">📍 {{ item.location|default:"Manzil ko'rsatilmagan" }}</div>
+                        <p class="text-truncate-3 text-muted mb-2">{{ item.description }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="owner-pill">Egası: {{ item.owner_name }}</span>
+                            <a class="btn btn-primary btn-sm" href="{{ item.get_absolute_url }}">Batafsil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-light border">Hozircha e'lonlar yo'q. Birinchi bo'lib e'lon bering!</div>
+{% endif %}
+{% endblock %}

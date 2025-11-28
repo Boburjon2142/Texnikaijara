@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}{{ listing.title }}{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="section-card">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h2 class="card-title mb-1">{{ listing.title }}</h2>
+                    <p class="text-muted mb-2">{{ listing.location|default:"Manzil ko'rsatilmagan" }}</p>
+                    <span class="badge bg-light text-dark border me-2">{{ listing.get_category_display }}</span>
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <span class="badge bg-light text-dark border">Egası: {{ listing.owner_name }}</span>
+                        {% if listing.owner_phone %}
+                            <a class="badge bg-primary-subtle text-primary text-decoration-none" href="tel:{{ listing.owner_phone }}">☎ {{ listing.owner_phone }}</a>
+                        {% endif %}
+                        {% if listing.owner_email %}
+                            <a class="badge bg-secondary text-decoration-none" href="mailto:{{ listing.owner_email }}">✉ {{ listing.owner_email }}</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <span class="price-tag">{{ listing.hourly_rate }} so'm/soat</span>
+            </div>
+
+            {% if listing.image1 or listing.image2 or listing.image3 %}
+            <div id="listingCarousel" class="carousel slide mt-3" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    {% if listing.image1 %}<button type="button" data-bs-target="#listingCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="1"></button>{% endif %}
+                    {% if listing.image2 %}<button type="button" data-bs-target="#listingCarousel" data-bs-slide-to="{% if listing.image1 %}1{% else %}0{% endif %}" aria-label="2"></button>{% endif %}
+                    {% if listing.image3 %}<button type="button" data-bs-target="#listingCarousel" data-bs-slide-to="{% if listing.image1 and listing.image2 %}2{% elif listing.image1 or listing.image2 %}1{% else %}0{% endif %}" aria-label="3"></button>{% endif %}
+                </div>
+                <div class="carousel-inner rounded-3 border">
+                    {% if listing.image1 %}
+                    <div class="carousel-item active">
+                        <div class="img-frame">
+                            <img src="{{ listing.image1.url }}" class="d-block w-100 listing-photo" alt="{{ listing.title }}">
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if listing.image2 %}
+                    <div class="carousel-item {% if not listing.image1 %}active{% endif %}">
+                        <div class="img-frame">
+                            <img src="{{ listing.image2.url }}" class="d-block w-100 listing-photo" alt="{{ listing.title }}">
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if listing.image3 %}
+                    <div class="carousel-item {% if not listing.image1 and not listing.image2 %}active{% endif %}">
+                        <div class="img-frame">
+                            <img src="{{ listing.image3.url }}" class="d-block w-100 listing-photo" alt="{{ listing.title }}">
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#listingCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#listingCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+            {% endif %}
+
+            <p class="mt-3">{{ listing.description }}</p>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="section-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Kalendar</h5>
+                <small class="text-muted">Yashil — bo'sh, qizil — band</small>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <div class="btn-group calendar-nav" role="group">
+                    <button class="btn btn-sm btn-outline-secondary" id="prevMonth">&laquo; Oldingi</button>
+                    <button class="btn btn-sm btn-outline-secondary" id="nextMonth">Keyingi &raquo;</button>
+                </div>
+                <div id="monthLabel" class="fw-bold"></div>
+            </div>
+            <div id="calendar" class="mt-2"></div>
+            <p class="small text-muted mt-2 mb-0">Kunlarni faqat superuser belgilaydi.</p>
+            {% if request.user.is_superuser %}
+            <div class="mt-2">
+                <a class="btn btn-outline-primary btn-sm" href="/admin/listings/unavailabledate/">Admin orqali band qilish</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{{ unavailable_days|json_script:"unavailable-days-data" }}
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const unavailableDays = JSON.parse(document.getElementById("unavailable-days-data").textContent);
+
+    let viewDate = new Date();
+
+    function renderCalendar(containerId) {
+        const container = document.getElementById(containerId);
+        const year = viewDate.getFullYear();
+        const month = viewDate.getMonth(); // 0-index
+
+        const monthStart = new Date(year, month, 1);
+        const monthEnd = new Date(year, month + 1, 0);
+        const daysInMonth = monthEnd.getDate();
+        const startDay = monthStart.getDay(); // 0 = Sunday
+
+        document.getElementById('monthLabel').textContent = monthStart.toLocaleString('uz-UZ', { month: 'long', year: 'numeric' });
+
+        let html = '<div class="calendar-grid">';
+        const weekdays = ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'];
+        weekdays.forEach(day => html += `<div class="calendar-cell header">${day}</div>`);
+
+        for (let i = 0; i < startDay; i++) {
+            html += '<div class="calendar-cell empty"></div>';
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const isoDate = new Date(year, month, day).toISOString().slice(0, 10);
+            const isUnavailable = unavailableDays.includes(isoDate);
+            const cellClass = isUnavailable ? 'unavailable' : 'available';
+            const label = `${day}`;
+            html += `<button class="calendar-cell ${cellClass}" data-date="${isoDate}" ${isUnavailable ? 'disabled' : ''}>${label}</button>`;
+        }
+
+        html += '</div>';
+        container.innerHTML = html;
+    }
+
+    document.getElementById('prevMonth').addEventListener('click', () => {
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+        renderCalendar("calendar");
+    });
+
+    document.getElementById('nextMonth').addEventListener('click', () => {
+        viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+        renderCalendar("calendar");
+    });
+
+    renderCalendar("calendar");
+</script>
+{% endblock %}
