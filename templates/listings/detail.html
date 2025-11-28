@@ -83,12 +83,7 @@
                 <div id="monthLabel" class="fw-bold"></div>
             </div>
             <div id="calendar" class="mt-2"></div>
-            <p class="small text-muted mt-2 mb-0">Kunlarni faqat superuser belgilaydi.</p>
-            {% if request.user.is_superuser %}
-            <div class="mt-2">
-                <a class="btn btn-outline-primary btn-sm" href="/admin/listings/unavailabledate/">Admin orqali band qilish</a>
-            </div>
-            {% endif %}
+            <p class="small text-muted mt-2 mb-0">Kunlarni egasi yoki superuser band qilishi mumkin.</p>
         </div>
     </div>
 </div>

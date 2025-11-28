@@ -319,3 +319,6 @@ body.page {
         flex-direction: column;
     }
 }
+.page a {
+    text-decoration: none;
+}

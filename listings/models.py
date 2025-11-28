@@ -1,6 +1,7 @@
 from django.db import models
 from django.urls import reverse
 from django.core.files.uploadedfile import InMemoryUploadedFile
+from django.contrib.auth import get_user_model
 from io import BytesIO
 from PIL import Image
 import sys
@@ -20,6 +21,7 @@ class Listing(models.Model):
     hourly_rate = models.DecimalField(max_digits=8, decimal_places=2)
     location = models.CharField(max_length=120, blank=True)
     category = models.CharField(max_length=40, choices=CATEGORY_CHOICES, default="other")
+    creator = models.ForeignKey(get_user_model(), null=True, blank=True, on_delete=models.SET_NULL, related_name="listings")
     owner_name = models.CharField(max_length=80)
     owner_phone = models.CharField(max_length=40, blank=True)
     owner_email = models.EmailField(blank=True)

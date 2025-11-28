@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Profil{% endblock %}
+
+{% block hero %}
+<div class="hero-grid">
+    <div class="hero-left">
+        <div class="pill mb-2">👤 Shaxsiy profil</div>
+        <h1>E'lonlarni boshqarish</h1>
+        <p>Yangi e'lon qo'shing, mavjudlarini ko'ring va kerak bo'lsa o'chiring. Band kunlarni shu yerdan bloklab boring.</p>
+        <a class="btn-primary-solid" href="{% url 'create_listing' %}">Yangi e'lon qo'shish</a>
+    </div>
+    <div class="hero-right section-card">
+        <h5 class="fw-bold mb-2">Band kunlarni boshqarish</h5>
+        <p class="text-muted small mb-2">Har bir e'lon ostida sana tanlab band qiling. Murakkab boshqaruv uchun admindagi UnavailableDate bo'limidan foydalanishingiz mumkin.</p>
+        <a class="btn btn-outline-primary btn-sm" href="/admin/listings/unavailabledate/">Admin oynasini ochish</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="section-card mb-3">
+    <h5 class="fw-bold mb-3">Joriy e'lonlar</h5>
+    {% if listings %}
+        <div class="row g-3">
+            {% for item in listings %}
+            <div class="col-md-6">
+                <div class="list-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">{{ item.title }}</h6>
+                            <div class="text-muted small mb-1">{{ item.get_category_display }}</div>
+                            <div class="price-tag mb-2">{{ item.hourly_rate }} so'm/soat</div>
+                            <div class="text-muted small">📍 {{ item.location|default:"Manzil ko'rsatilmagan" }}</div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-sm btn-primary" href="{{ item.get_absolute_url }}">Ko'rish</a>
+                            <form method="post" action="{% url 'delete_listing' item.pk %}">
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-outline-danger" type="submit">O'chirish</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <form class="d-flex gap-2 align-items-center" method="post" action="{% url 'block_day' item.pk %}">
+                            {% csrf_token %}
+                            <label class="small mb-0">Band sana:</label>
+                            <input class="form-control form-control-sm" type="date" name="date" required>
+                            <button class="btn btn-sm btn-outline-secondary" type="submit">Band qilish</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-light border mb-0">Hozircha e'lonlar yo'q.</div>
+    {% endif %}
+</div>
+{% endblock %}

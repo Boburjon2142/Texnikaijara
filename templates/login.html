@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Kirish{% endblock %}
+
+{% block hero %}
+<div class="hero-grid">
+    <div class="hero-left">
+        <div class="pill mb-2">🔐 Kirish</div>
+        <h1>Profilga kirish</h1>
+        <p>Profilga kirib e'lonlarni ko'ring va boshqarish imkoniyatlarini oling.</p>
+    </div>
+    <div class="hero-right section-card">
+        <h5 class="fw-bold mb-3">Login</h5>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                {{ form.username }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Parol</label>
+                {{ form.password }}
+            </div>
+            <button class="btn btn-primary" type="submit">Kirish</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

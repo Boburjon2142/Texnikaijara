@@ -20,10 +20,10 @@
                 <a class="nav-link-ghost" href="{% url 'how_it_works' %}">Qanday ishlaydi</a>
                 <a class="nav-link-ghost" href="#help">Yordam</a>
             </nav>
-            {% if request.user.is_superuser %}
-                <a class="btn-primary-ghost" href="{% url 'create_listing' %}">E'lon qo'shish</a>
+            {% if request.user.is_authenticated %}
+                <a class="btn-primary-ghost" href="{% url 'profile' %}">Profil</a>
             {% else %}
-                <a class="btn-primary-ghost" href="/admin/login/">Kirish</a>
+                <a class="btn-primary-ghost" href="{% url 'login' %}">Kirish</a>
             {% endif %}
         </div>
         <div class="container hero-body">
@@ -49,7 +49,11 @@
                     <h6 class="fw-bold">Foydalanuvchilar</h6>
                     <ul class="footer-links">
                         <li><a href="#how-it-works">Qanday ishlaydi</a></li>
-                        <li><a href="/admin/login/">Kirish</a></li>
+                        {% if request.user.is_authenticated %}
+                            <li><a href="{% url 'profile' %}">Profil</a></li>
+                        {% else %}
+                            <li><a href="{% url 'login' %}">Kirish</a></li>
+                        {% endif %}
                         {% if request.user.is_superuser %}
                             <li><a href="{% url 'create_listing' %}">E'lon qo'shish</a></li>
                         {% endif %}
